@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { MAX_QUANTITY } from "@/lib/limits";
+import { MAX_QUANTITY, ORDERS_PER_HOUR } from "@/lib/limits";
 import { db } from "@/server/db";
 
 const checkoutSchema = z.object({
@@ -43,6 +43,10 @@ export async function placeOrder(input: unknown): Promise<CheckoutResult> {
   for (const { productId, quantity } of lines) wanted.set(productId, (wanted.get(productId) ?? 0) + quantity);
 
   try {
+    // ponytail: one limit for everybody, and orders sent together can pass it by a few. Count per visitor if the shop gets busy.
+    const recent = await db.order.count({ where: { createdAt: { gt: new Date(Date.now() - 60 * 60 * 1000) } } });
+    if (recent >= ORDERS_PER_HOUR) return { ok: false, error: "This demo shop is very busy. Please try again in an hour." };
+
     const order = await db.$transaction(async (tx) => {
       // Prices come from the database, never from the browser.
       const products = new Map(

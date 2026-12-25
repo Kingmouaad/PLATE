@@ -2,6 +2,7 @@ import "dotenv/config";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { placeOrder } from "@/actions/checkout";
+import { ORDERS_PER_HOUR } from "@/lib/limits";
 import { db } from "@/server/db";
 
 // Uses the real database, with one garment of its own that it removes at the end.
@@ -13,6 +14,7 @@ const stock = async () => (await db.product.findUniqueOrThrow({ where: { slug } 
 
 async function clean() {
   await db.order.deleteMany({ where: { items: { some: { product: { slug } } } } });
+  await db.order.deleteMany({ where: { email: customer.email } });
   await db.product.deleteMany({ where: { slug } });
 }
 
@@ -53,4 +55,11 @@ test("five people want the last one, and one gets it", async () => {
   const results = await Promise.all(Array.from({ length: 5 }, () => placeOrder({ ...customer, lines: [line(1)] })));
   assert.equal(results.filter((r) => r.ok).length, 1);
   assert.equal(await stock(), 0);
+});
+
+test("too many orders in one hour are refused", async () => {
+  await db.product.update({ where: { slug }, data: { stock: 1 } });
+  await db.order.createMany({ data: Array.from({ length: ORDERS_PER_HOUR }, () => ({ ...customer, totalCents: 0 })) });
+  assert.equal((await placeOrder({ ...customer, lines: [line(1)] })).ok, false);
+  assert.equal(await stock(), 1);
 });

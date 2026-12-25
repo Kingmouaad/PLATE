@@ -345,4 +345,4 @@ Less code to download, and less code that can break.
 ## Good to know
 
 - The photos and the people in them are made with AI (Grok). Nobody in them is real.
-- The checkout has no limit on how many orders one visitor can place. Add one before a real launch.
+- The whole shop takes at most 30 orders an hour, so a script cannot fill the database. A real shop needs a limit per visitor.
