@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* The shop itself is black on white. All colour comes from the cloth. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --font-sans: var(--font-instrument);
+  --font-plate: var(--font-stencil);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { background: var(--color-paper); color: var(--color-ink); }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The eight strips. Pointing at one opens it; the photo keeps its size, so nothing stretches. */
+@media (min-width: 1024px) {
+  .strip { transition: flex-grow 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .strip:hover, .strip:focus-within { flex-grow: 3.2; }
+  .strip .strip-label { opacity: 0; transition: opacity 200ms; }
+  .strip:hover .strip-label, .strip:focus-within .strip-label { opacity: 1; transition-delay: 200ms; }
+}
+
+/* After an order: all strips start equal, then the garments you bought open. */
+@keyframes opening { from { flex-grow: 1; } }
+.opening { animation: opening 1100ms 250ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
