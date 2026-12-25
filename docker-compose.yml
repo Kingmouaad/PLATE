@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: noir
+      POSTGRES_PASSWORD: noir
+      POSTGRES_DB: noir_atelier
+    volumes:
+      - noir_pg:/var/lib/postgresql/data
+
+volumes:
+  noir_pg:
