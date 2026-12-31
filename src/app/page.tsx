@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { money, toneStyle } from "@/lib/format";
 import { listPlates, listRooms } from "@/server/catalog";
 
 export const revalidate = 60;
+
+// When Vercel rebuilds this page it calls it "/index", so the "./" from the layout would be wrong here.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const [plates, rooms] = await Promise.all([listPlates(), listRooms()]);
