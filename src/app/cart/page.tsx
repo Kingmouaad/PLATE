@@ -1,6 +1,6 @@
 import { Bag } from "@/components/bag";
 
-export const metadata = { title: "Bag" };
+export const metadata = { title: "Bag", robots: { index: false } };
 
 export default function BagPage() {
   return (

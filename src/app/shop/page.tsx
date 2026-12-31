@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PlateGrid } from "@/components/plate-grid";
 import { listPlates } from "@/server/catalog";
 
-export const metadata = { title: "All plates" };
+export const metadata = { title: "All plates", description: "All eight garments, in order: menswear for the evening, the field and the desk." };
 
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const { q } = await searchParams;

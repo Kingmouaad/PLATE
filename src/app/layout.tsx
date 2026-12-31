@@ -10,6 +10,8 @@ const stencil = Stardos_Stencil({ variable: "--font-stencil", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://plate.benmaltimouaad.com"),
+  alternates: { canonical: "./" }, // the page itself, without what follows the "?"
+  openGraph: { siteName: "PLATE", type: "website" },
   title: { default: "PLATE, eight garments and no more", template: "%s | PLATE" },
   description: "A menswear house that cuts eight garments, numbers them, and stops when the cloth runs out.",
 };
